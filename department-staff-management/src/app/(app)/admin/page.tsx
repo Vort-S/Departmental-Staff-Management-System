@@ -13,7 +13,7 @@ export default async function Admin(){
  const active=accounts.filter(a=>a.status==="ACTIVE");
  const verified=accounts.filter(a=>a.emailVerifiedAt);
  return <>
-  <PageHead title="Account management" subtitle="Review access requests and manage departmental accounts."/>
+  <PageHead title="Account management" subtitle="Approve staff access and maintain account permissions."/>
   <section className="admin-summary" aria-label="Account statistics">
     <div className="admin-summary-item"><p className="muted text-sm font-medium">Awaiting approval</p><p>{ready.length}</p></div>
     <div className="admin-summary-item"><p className="muted text-sm font-medium">Active accounts</p><p>{active.length}</p></div>

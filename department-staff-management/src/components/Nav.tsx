@@ -68,7 +68,7 @@ export function Nav({role,email}:{role:Role,email:string}) {
     <aside id="sidebar-navigation" className={`sidebar ${open?"sidebar-open":""}`} aria-label="Department navigation">
       <div className="px-5 pt-7 pb-5 border-b border-white/15">
         <Link href="/dashboard" onClick={()=>setOpen(false)} className="inline-flex items-center gap-2.5 text-white hover:text-white"><BrigBrand inverse/></Link>
-        <div className="mt-1 ml-[52px] text-[10px] tracking-[.08em] text-[#D3C1A1] font-semibold uppercase">Department workspace</div>
+        <div className="mt-1 ml-[52px] text-[10px] tracking-[.08em] text-[#D3C1A1] font-semibold uppercase">Department staff portal</div>
         <div className="mt-5 rounded-[var(--radius-control)] bg-white/10 px-3.5 py-3.5 text-xs">
           <p className="font-bold text-white">{role==="HOD"?"Head of department":role==="ADMIN"?"Administrator":"Staff"}</p>
           <p className="text-white/80 truncate mt-1" title={email}>{email}</p>
@@ -88,7 +88,7 @@ export function Nav({role,email}:{role:Role,email:string}) {
           <div className="space-y-0.5">{accountItems.map(navItem)}</div>
           <details className="sidebar-resources group mt-2" open={projectItems.some(item=>active(item.href))||undefined}>
             <summary className="nav-link flex items-center justify-between gap-2 rounded-[var(--radius-control)] px-3.5 py-3 text-sm font-medium cursor-pointer">
-              Project information <ChevronDown size={16} className="shrink-0 transition-transform group-open:rotate-180" aria-hidden="true"/>
+              Project documentation <ChevronDown size={16} className="shrink-0 transition-transform group-open:rotate-180" aria-hidden="true"/>
             </summary>
             <div className="mt-1 ml-2 pl-2 border-l border-white/20 space-y-0.5">{projectItems.map(navItem)}</div>
           </details>

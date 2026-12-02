@@ -4,7 +4,7 @@ import Link from "next/link";
 import {CheckCircle2,MailCheck,ShieldCheck} from "lucide-react";
 import {ActionForm} from "@/components/ActionForm";
 import {AuthShell} from "@/components/AuthShell";
-export default async function Register({searchParams}:{searchParams:Promise<{invite?:string}>}){const {invite}=await searchParams;return <AuthShell wide title="Join Brig" description="Request access with your institutional email and assigned staff ID.">
+export default async function Register({searchParams}:{searchParams:Promise<{invite?:string}>}){const {invite}=await searchParams;return <AuthShell wide title="Request staff access" description="Use your institutional email and assigned staff ID to request an account.">
   <ActionForm variant="register" submitLabel="Create account" fields={[{name:"email",label:"Institutional email",type:"email",required:true},{name:"staffId",label:"Assigned staff ID",placeholder:"CSC/0001",required:true},{name:"password",label:"Password",type:"password",required:true},{name:"inviteToken",label:"Invite",type:"hidden",defaultValue:invite??""}]}/>
   <section aria-label="What happens after registration" className="mt-7 rounded-[var(--radius-card)] bg-[var(--color-surface-soft)] p-5">
     <h2 className="font-semibold text-sm mb-4">What happens next</h2>

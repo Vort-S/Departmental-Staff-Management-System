@@ -68,7 +68,7 @@ export function Nav({role,email}:{role:Role,email:string}) {
     <aside id="sidebar-navigation" className={`sidebar ${open?"sidebar-open":""}`} aria-label="Department navigation">
       <div className="px-5 pt-7 pb-5 border-b border-white/15">
         <Link href="/dashboard" onClick={()=>setOpen(false)} className="inline-flex items-center gap-2.5 text-white hover:text-white"><BrigBrand inverse/></Link>
-        <div className="mt-1 ml-[52px] text-[10px] tracking-[.08em] text-[#D3C1A1] font-semibold uppercase">Department staff portal</div>
+        <div className="mt-1 ml-[52px] text-[10px] tracking-[.08em] text-[#A7BDD8] font-semibold uppercase">Department staff portal</div>
         <div className="mt-5 rounded-[var(--radius-control)] bg-white/10 px-3.5 py-3.5 text-xs">
           <p className="font-bold text-white">{role==="HOD"?"Head of department":role==="ADMIN"?"Administrator":"Staff"}</p>
           <p className="text-white/80 truncate mt-1" title={email}>{email}</p>

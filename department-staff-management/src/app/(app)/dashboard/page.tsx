@@ -31,16 +31,22 @@ export default async function Dashboard(){const u=await requireUser(),manager=is
   <section className="dashboard-intro dashboard-welcome mb-6 flex flex-wrap items-center justify-between gap-5 px-6 py-7 sm:px-8 sm:py-9" aria-labelledby="dashboard-title">
     <div className="max-w-2xl">
       <h1 id="dashboard-title" className="page-title">Department overview</h1>
-      <p className="mt-2 text-sm sm:text-base text-[var(--color-muted)]">Review department records and requests requiring a decision.</p>
+      <p className="mt-2 text-sm sm:text-base text-[var(--color-muted)]">Staff records, teaching assignments and requests requiring attention.</p>
     </div>
     <Link href={u.role==="ADMIN"?"/admin":"/leave"} className="btn btn-large">
       {u.role==="ADMIN"?"Review accounts":"Review leave"} <ArrowRight size={17} aria-hidden="true"/>
     </Link>
   </section>
+  <section aria-label="Department statistics" className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
+    <Stat label="Total staff" value={countRows[0]?.total??0}/>
+    <Stat label="Pending leave" value={pendingLeaveCount}/>
+    <Stat label="Course assignments" value={assigned[0]?.total??0}/>
+    <Stat label="On leave this week" value={onLeave[0]?.total??0}/>
+  </section>
   <div className="dashboard-priority-grid mb-6">
     <section className="card dashboard-priority p-5 sm:p-6" aria-labelledby="attention-heading">
       <div className="flex items-start justify-between gap-4 mb-5">
-        <div><h2 id="attention-heading" className="section-title">Needs attention</h2><p className="muted text-sm mt-1">Items awaiting review.</p></div>
+        <div><h2 id="attention-heading" className="section-title">Requires attention</h2><p className="muted text-sm mt-1">Items awaiting review.</p></div>
         <span className="priority-icon" aria-hidden="true"><ClipboardList size={21}/></span>
       </div>
       {needsAttention?<div className="space-y-2.5">
@@ -61,7 +67,7 @@ export default async function Dashboard(){const u=await requireUser(),manager=is
       {u.role==="ADMIN"&&pendingLeaveCount>0&&<p className="mt-4 text-sm muted">{pendingLeaveCount} leave {pendingLeaveCount===1?"request is":"requests are"} awaiting the Head of Department&apos;s decision.</p>}
     </section>
     <section className="card p-5 sm:p-6" aria-labelledby="quick-actions-heading">
-      <h2 id="quick-actions-heading" className="section-title mb-1">Quick actions</h2>
+      <h2 id="quick-actions-heading" className="section-title mb-1">Quick links</h2>
       <p className="muted text-sm mb-4">Frequently used pages.</p>
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-1 gap-2">
         <Link className="dashboard-quick-link" href="/staff"><UserRoundPlus size={18} aria-hidden="true"/><span>{u.role==="ADMIN"?"Manage staff records":"View staff directory"}</span><ArrowRight size={16} className="ml-auto" aria-hidden="true"/></Link>
@@ -71,12 +77,7 @@ export default async function Dashboard(){const u=await requireUser(),manager=is
       </div>
     </section>
   </div>
-  <section aria-label="Department statistics" className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
-    <Stat label="Total staff" value={countRows[0]?.total??0}/>
-    <Stat label="Pending leave" value={pendingLeaveCount}/>
-    <Stat label="Course assignments" value={assigned[0]?.total??0}/>
-    <Stat label="On leave this week" value={onLeave[0]?.total??0}/>
-  </section>
+
   <div className="grid lg:grid-cols-2 gap-5">
     <Panel title="Staff composition">
       <div className="space-y-5">

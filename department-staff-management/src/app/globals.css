@@ -443,3 +443,8 @@ td,th{padding:13px 15px}
 .zp-account-form .btn:not(.btn-outline):not(.btn-danger){background:#1648e5;color:white}
 .zp-account-form .btn:not(.btn-outline):not(.btn-danger):hover{background:#0d35b5}
 @media(max-width:900px){.zp-account-layout{grid-template-columns:1fr}.zp-account-side{display:none}}
+
+/* Product-led Brig identity: same cobalt and sky-blue palette in every context. */
+.brig-wordmark{font-family:Arial,Helvetica,sans-serif;font-weight:800;letter-spacing:-.075em;}
+.brig-brand--inverse .brig-wordmark{color:#fff}
+.zp-brand .brig-wordmark{font-family:Arial,Helvetica,sans-serif}
